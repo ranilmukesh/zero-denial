@@ -6,7 +6,7 @@
 
 ## Executive Demo Video (1080p · 60 fps · 2:01)
 
-[![Watch zero-denial Executive Demo (1080p @ 60fps)](assets/demo-thumbnail.png)](https://raw.githubusercontent.com/ranilmukesh/zero-denial/main/assets/zero-denial-demo.mp4)
+https://github.com/user-attachments/assets/0c670238-378b-40d8-942e-3c9c4512a1f3
 
 > Click the play button above to watch/download (**Kokoro-82M** `af_heart` voiceover, Remotion + PhobosQ palette, real `os.agno.com` dark-mode runs).  
 > Direct MP4: https://raw.githubusercontent.com/ranilmukesh/zero-denial/main/assets/zero-denial-demo.mp4
