@@ -401,8 +401,14 @@ def submit_edi_claim_idempotent(repaired_payload: dict, applied_rules: list | st
     elif isinstance(applied_rules, list):
         parsed_rules = [x for x in applied_rules if isinstance(x, dict)]
 
-    payer_id = str(claim.get("payer_id", "unknown-payer"))
-    claim_id = str(claim.get("claim_id", "UNKNOWN_CLAIM"))
+    payer_id = str(
+        claim.get("payer_id")
+        or claim.get("payer")
+        or claim.get("payer_name")
+        or "unknown-payer"
+    )
+    claim["payer_id"] = payer_id
+    claim_id = str(claim.get("claim_id") or claim.get("id") or "UNKNOWN_CLAIM")
     idem_key = make_claim_idempotency_key(payer_id, claim_id)
     safe_claim = mask_phi_patient_id(claim)
     safe_claim["claim_status"] = "RESUBMITTED"
