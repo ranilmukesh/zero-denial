@@ -362,6 +362,11 @@ def run_edi_recovery_pipeline(payload: dict) -> str:
 def evaluate_edi_compliance_gate(repaired_payload: dict) -> str:
     """Evaluate deterministic payer compliance guardrails (positive charge, prior auth, valid NPI)."""
     claim = _ensure_dict(repaired_payload)
+    if not claim or "claim_id" not in claim:
+        return json.dumps({
+            "status": "INVALID_INPUT",
+            "error": "Missing repaired claim JSON object. Pass the exact `repaired_payload` dict returned by `run_edi_recovery_pipeline`.",
+        })
     report = evaluate_payer_policy_guardrails(claim)
     return json.dumps({
         "status": "COMPLIANT" if report.compliant else "VIOLATIONS",
@@ -371,12 +376,30 @@ def evaluate_edi_compliance_gate(repaired_payload: dict) -> str:
 
 
 @tool
-def submit_edi_claim_idempotent(repaired_payload: dict, applied_rules: list | None = None) -> str:
+def submit_edi_claim_idempotent(repaired_payload: dict, applied_rules: list | str | None = None) -> str:
     """Submit a compliant repaired EDI 837 claim using a deterministic idempotency key and persist learned rules."""
     claim = _ensure_dict(repaired_payload)
+    if not claim or "claim_id" not in claim:
+        return json.dumps({
+            "success": False,
+            "status": "INVALID_INPUT",
+            "error": "Missing repaired claim JSON object. Pass the exact `repaired_payload` dict returned by `run_edi_recovery_pipeline`.",
+        })
     policy = evaluate_payer_policy_guardrails(claim)
     if not policy.compliant:
         return json.dumps({"success": False, "status": "BLOCKED_BY_POLICY", "violations": policy.violations})
+
+    # Normalize applied_rules safely whether LLM sends list[dict], JSON string, or list[str]
+    parsed_rules: list[dict[str, Any]] = []
+    if isinstance(applied_rules, str):
+        try:
+            loaded = json.loads(applied_rules)
+            if isinstance(loaded, list):
+                parsed_rules = [x for x in loaded if isinstance(x, dict)]
+        except json.JSONDecodeError:
+            parsed_rules = []
+    elif isinstance(applied_rules, list):
+        parsed_rules = [x for x in applied_rules if isinstance(x, dict)]
 
     payer_id = str(claim.get("payer_id", "unknown-payer"))
     claim_id = str(claim.get("claim_id", "UNKNOWN_CLAIM"))
@@ -393,7 +416,7 @@ def submit_edi_claim_idempotent(repaired_payload: dict, applied_rules: list | No
     )
 
     # Persist approved payer alias rules for zero-shot reuse on future denials
-    for r in applied_rules or []:
+    for r in parsed_rules:
         op = r.get("operation")
         if op in ("rename", "to_float", "uppercase"):
             default_claims_repo.save_approved_repair_rule(
