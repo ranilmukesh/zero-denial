@@ -1,0 +1,48 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix semantica: <https://semantica.dev/ns#> .
+
+<https://semantica.dev/ns#ff5b5ea3-42c2-400a-a696-177560a3a0ff> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Unsafe payload escalated for reason: amount must be greater than zero" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#category_incident_escalation> a <https://semantica.dev/ns#category> ;
+    semantica:text "category_incident_escalation" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#a8f25fa6-a507-4e8a-806f-83197555b940> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Schema drift recovery for partner 'partner-acme' on Order 'ORD-TEST'" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#category_payment_payload_repair> a <https://semantica.dev/ns#category> ;
+    semantica:text "category_payment_payload_repair" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#c56a4566-95de-4389-b008-1d06bcca934a> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Clearing order 'ORD-TEST' downstream" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#category_payment_clearing> a <https://semantica.dev/ns#category> ;
+    semantica:text "category_payment_clearing" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#1bea7f89-4151-4943-9913-f7c9e73834b0> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Schema drift recovery for partner 'partner-acme' on Order 'ORD-MACRO-100'" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#63de0da3-8122-4cbf-9a8c-610e692e95d8> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Clearing order 'ORD-MACRO-100' downstream" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#a099a24c-1fd4-43e1-ab17-5a15386ba811> a <https://semantica.dev/ns#decision> ;
+    semantica:text "Unsafe payload escalated for reason: Repaired payload failed business rules: ['amount must be greater than zero', 'Rule R1 Violation: amount -500.0 <= 0']" ;
+    semantica:confidence "1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<https://semantica.dev/ns#ff5b5ea3-42c2-400a-a696-177560a3a0ff> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_incident_escalation> .
+<https://semantica.dev/ns#a8f25fa6-a507-4e8a-806f-83197555b940> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_payment_payload_repair> .
+<https://semantica.dev/ns#c56a4566-95de-4389-b008-1d06bcca934a> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_payment_clearing> .
+<https://semantica.dev/ns#a8f25fa6-a507-4e8a-806f-83197555b940> <https://semantica.dev/ns#CAUSED> <https://semantica.dev/ns#c56a4566-95de-4389-b008-1d06bcca934a> .
+<https://semantica.dev/ns#1bea7f89-4151-4943-9913-f7c9e73834b0> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_payment_payload_repair> .
+<https://semantica.dev/ns#63de0da3-8122-4cbf-9a8c-610e692e95d8> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_payment_clearing> .
+<https://semantica.dev/ns#1bea7f89-4151-4943-9913-f7c9e73834b0> <https://semantica.dev/ns#CAUSED> <https://semantica.dev/ns#63de0da3-8122-4cbf-9a8c-610e692e95d8> .
+<https://semantica.dev/ns#a099a24c-1fd4-43e1-ab17-5a15386ba811> <https://semantica.dev/ns#belongs_to> <https://semantica.dev/ns#category_incident_escalation> .
